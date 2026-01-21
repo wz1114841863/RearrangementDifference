@@ -156,6 +156,12 @@ object GenModules extends App {
               "MetaSRAMBuffer"
             )
 
+        case "MetadataLoader" =>
+            generateAndSave(
+              new MetadataLoader(currentParams.metaSramParams),
+              s"MetadataLoader_P$pArg",
+              "MetadataLoader"
+            )
         // --- 不依赖 P 的模块 (Core, PE, DecodeUnit) ---
         // 即使传入了 P 参数,这些模块的逻辑也是一样的 (Core 取决于 GroupSize)
 
